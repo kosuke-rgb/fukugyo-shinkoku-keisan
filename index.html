@@ -103,6 +103,11 @@
       "@type": "Question",
       "name": "副業の所得が20万円以下でも、医療費控除で確定申告するなら副業の分も書きますか？",
       "acceptedAnswer": { "@type": "Answer", "text": "はい。20万円以下なら申告しなくてよいのは、ほかに確定申告をしない場合だけです。医療費控除などで確定申告をするときは、20万円以下の副業の所得も含めて申告します。その分の税金が増えることもあるので、還付額は副業の所得を含めて計算しましょう。" }
+    },
+    {
+      "@type": "Question",
+      "name": "副業でも青色申告はできますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "副業が事業所得にあたれば、青色申告ができます。その年の3月15日まで（1月16日以後に開業した場合は開業から2か月以内）に「青色申告承認申請書」を税務署に出すと、最大65万円の青色申告特別控除が使えます。雑所得の副業は青色申告にできません。なお、令和9年分（2027年分）の申告から、青色申告特別控除の要件と控除額が変わると国税庁が案内しています。" }
     }
   ]
 }
@@ -352,7 +357,7 @@ footer.site-footer a { color: var(--accent); }
 
   <div class="pr-box">
     <span class="pr-label">PR</span>
-    <p class="pr-lede">確定申告が必要になったら、会計アプリを使うと、売上や経費を入力するだけで申告書を作成できます。スマホからe-Taxで提出まで進められるものもあります。</p>
+    <p class="pr-lede" id="mfLede">確定申告が必要になったら、会計アプリを使うと、売上や経費を入力するだけで申告書を作成できます。スマホからe-Taxで提出まで進められるものもあります。</p>
     <div class="pr-banner pr-cta-wrap">
       <a href="https://px.a8.net/svt/ejp?a8mat=4BEET1+BN5876+4JGQ+BX3J6" rel="nofollow" class="pr-cta">自動化でカンタンに書類作成 マネーフォワード クラウド確定申告</a>
       <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BEET1+BN5876+4JGQ+BX3J6" alt="">
@@ -390,6 +395,61 @@ footer.site-footer a { color: var(--accent); }
       </table>
     </div>
   </section>
+
+
+  <section id="aoiro">
+    <h2>青色申告にすると税金はいくら安くなる？（白色申告との違い）</h2>
+    <p>副業が<strong>事業所得</strong>にあたる場合は、税務署に「青色申告承認申請書」を出して青色申告にすると、所得から最大65万円を差し引ける<strong>青色申告特別控除</strong>が使えます。白色申告にはこの控除はありません。下に所得と税率を入れると、控除でどれくらい税金が安くなるかの目安が分かります。</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="aoIncome">事業所得（売上−経費、青色申告特別控除の前）（円）</label>
+        <input type="number" id="aoIncome" min="0" step="10000" value="250000">
+      </div>
+      <div class="field">
+        <label for="aoRate">所得税の税率（本業の給与と合わせた所得で決まります）</label>
+        <select id="aoRate">
+          <option value="0.05">5%（課税所得195万円以下）</option>
+          <option value="0.10" selected>10%（195万円超〜330万円以下）</option>
+          <option value="0.20">20%（330万円超〜695万円以下）</option>
+          <option value="0.23">23%（695万円超〜900万円以下）</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="compare">
+        <thead><tr><th>申告のしかた</th><th class="num">控除額</th><th class="num">安くなる税金（年間の目安）</th></tr></thead>
+        <tbody id="aoBody"></tbody>
+      </table>
+    </div>
+    <p class="disclaimer">安くなる税金は「控除額 × 所得税率 × 1.021（復興特別所得税）＋ 控除額 × 10%（住民税）」で出した目安です。控除額は事業所得の金額が上限です。国民健康保険に入っている人（個人事業主など）は、保険料も下がることがあります（会社員の副業では変わりません）。</p>
+    <div class="ref-table" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>控除額</th><th>主な条件（令和8年分）</th></tr></thead>
+        <tbody>
+          <tr><td class="nw">65万円</td><td>55万円の条件に加えて、確定申告書・決算書をe-Taxで期限内に送る（または優良な電子帳簿で保存する）</td></tr>
+          <tr><td class="nw">55万円</td><td>複式簿記で記帳し、貸借対照表・損益計算書をつけて、期限（翌年3月15日）までに申告する</td></tr>
+          <tr><td class="nw">10万円</td><td>上の条件にあてはまらない青色申告（簡易な帳簿でもよい）</td></tr>
+          <tr><td class="nw">0円</td><td>白色申告</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>気をつけたいこと</strong></p>
+    <ul>
+      <li>青色申告ができるのは事業所得・不動産所得・山林所得がある人です。<strong>雑所得</strong>の副業（たまに受ける単発の仕事など）は青色申告にできません。</li>
+      <li>青色申告にするには、その年の<strong>3月15日まで</strong>に「青色申告承認申請書」を税務署に出します（1月16日以後に開業した場合は、開業日から2か月以内）。2026年分の申告を今から青色にすることはできず、<strong>2027年分から青色にするなら2027年3月15日まで</strong>に出します。</li>
+      <li>国税庁は、<strong>令和9年分（2027年分）の申告から青色申告特別控除の要件と控除額が変わる</strong>と案内しています。2027年分から始める人は、国税庁の最新の案内も確認してください。</li>
+    </ul>
+    <p class="disclaimer">出典: 国税庁 タックスアンサー <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2072.htm" target="_blank" rel="noopener">No.2072 青色申告特別控除</a>（令和8年4月1日現在法令等）・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm" target="_blank" rel="noopener">No.2070 青色申告制度</a>（2026年12月19日に確認）。</p>
+  </section>
+
+  <div class="pr-box" id="aoiroPr">
+    <span class="pr-label">PR</span>
+    <p class="pr-lede" id="aoiroLede">55万円・65万円の控除には複式簿記の帳簿が必要です。会計ソフトなら、銀行口座やカードの明細を取り込んで仕訳を自動で作れるので、簿記の知識が少なくても帳簿づけと決算書づくりを進められます。</p>
+    <div class="pr-banner pr-cta-wrap">
+      <a href="https://px.a8.net/svt/ejp?a8mat=4BEET1+BN5876+4JGQ+BX3J6" rel="nofollow" class="pr-cta">マネーフォワード クラウド確定申告に無料登録する</a>
+      <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BEET1+BN5876+4JGQ+BX3J6" alt="">
+    </div>
+  </div>
 
   <section>
     <h2>報酬から源泉徴収されているなら、申告すると税金が戻ることがある</h2>
@@ -483,6 +543,10 @@ footer.site-footer a { color: var(--accent); }
     <details class="faq-item">
       <summary>副業の所得が20万円以下でも、医療費控除で確定申告するなら副業の分も書きますか？</summary>
       <p>はい。20万円以下なら申告しなくてよいのは、ほかに確定申告をしない場合だけです。医療費控除などで確定申告をするときは、20万円以下の副業の所得も含めて申告します。その分の税金が増えることもあるので、還付額は副業の所得を含めて計算しましょう。</p>
+    </details>
+    <details class="faq-item">
+      <summary>副業でも青色申告はできますか？</summary>
+      <p>副業が事業所得にあたれば、青色申告ができます。その年の3月15日まで（1月16日以後に開業した場合は開業から2か月以内）に「青色申告承認申請書」を税務署に出すと、最大65万円の青色申告特別控除が使えます。雑所得の副業は青色申告にできません。なお、令和9年分（2027年分）の申告から、青色申告特別控除の要件と控除額が変わると国税庁が案内しています。</p>
     </details>
   </section>
 
@@ -596,6 +660,9 @@ footer.site-footer a { color: var(--accent); }
       return '<tr class="' + (isLast ? 'best' : '') + '"><td>' + row[0] + '</td><td class="num">' + row[1] + '</td></tr>';
     }).join('');
 
+    window.__fukugyoLast = r;
+    if (window.__onFukugyo) window.__onFukugyo(r);
+
     var shareText = '副業の所得' + yen(r.kingaku) + 'は、所得税の確定申告が' + (r.needsFiling ? '必要でした' : '原則不要でした（住民税の申告は別途必要）') + '\n\n副業の確定申告 要否チェッカー';
     setShareLinks(shareText, 'https://webtools-labs.com/fukugyo-shinkoku-keisan/');
   }
@@ -653,6 +720,53 @@ document.addEventListener('click', function (e) {
   var m = a.href.match(/a8mat=([^&]+)/);
   gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : '', ad_text: a.textContent.trim().slice(0, 80) });
 });
+</script>
+<script>
+// 計算結果に合わせて会計ソフト枠の一言を変える／青色申告の節税額の計算
+(function () {
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  var mf = document.getElementById('mfLede');
+  var mfDefault = mf ? mf.innerHTML : '';
+  var aoIncome = document.getElementById('aoIncome');
+  var aoRate = document.getElementById('aoRate');
+  var aoBody = document.getElementById('aoBody');
+  var aoTouched = false;
+
+  function renderAoiro() {
+    var inc = Math.max(0, Number(aoIncome.value) || 0);
+    var rate = Number(aoRate.value);
+    var tiers = [['青色申告（e-Tax・複式簿記）', 650000], ['青色申告（複式簿記）', 550000], ['青色申告（簡易な帳簿）', 100000], ['白色申告', 0]];
+    aoBody.innerHTML = tiers.map(function (t, i) {
+      var d = Math.min(t[1], inc);
+      var save = d * rate * 1.021 + d * 0.10;
+      return '<tr class="' + (i === 0 && d > 0 ? 'best' : '') + '"><td>' + t[0] + '</td><td class="num">' + yen(d) + '</td><td class="num">' + (d > 0 ? '約' + yen(save) : '—') + '</td></tr>';
+    }).join('');
+  }
+  aoIncome.addEventListener('input', function () { aoTouched = true; renderAoiro(); });
+  aoRate.addEventListener('change', renderAoiro);
+
+  window.__onFukugyo = function (r) {
+    // 上のチェッカーの所得を青色申告の計算に引き継ぐ（自分で入力したあとは上書きしない）
+    if (!aoTouched && r.incomeType !== 'kyuyo') { aoIncome.value = r.kingaku; }
+    renderAoiro();
+    if (!mf) return;
+    if (r.incomeType === 'kyuyo') {
+      mf.innerHTML = r.needsFiling
+        ? '掛け持ちの給与だけなら、源泉徴収票の金額を写すだけで申告書が作れます（国税庁の「確定申告書等作成コーナー」でも作成できます）。業務委託やフリマなどの収入もある人は、会計アプリで売上と経費をまとめておくと楽です。'
+        : mfDefault;
+      return;
+    }
+    if (r.needsFiling) {
+      var d = Math.min(650000, r.kingaku);
+      mf.innerHTML = '副業の所得が<strong>' + yen(r.kingaku) + '</strong>なので、所得税の確定申告が必要です（期間は2027年2月16日〜3月15日）。会計アプリなら、売上と経費を入れていくだけで申告書まで作れて、スマホからe-Taxで提出できます。事業所得として青色申告にすれば、将来は最大' + yen(d) + 'の控除も使えます（下の「青色申告」を参照）。';
+    } else if (r.kingaku > 0) {
+      mf.innerHTML = '今の金額なら所得税の確定申告は原則不要ですが、<strong>住民税の申告は必要</strong>です。来年は所得が20万円を超えるかもしれないので、売上と経費を会計アプリで記録しておくと、判定も申告もすぐにできます。';
+    } else {
+      mf.innerHTML = mfDefault;
+    }
+  };
+  if (window.__fukugyoLast) window.__onFukugyo(window.__fukugyoLast); else renderAoiro();
+})();
 </script>
 </body>
 </html>
